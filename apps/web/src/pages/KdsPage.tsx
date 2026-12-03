@@ -48,32 +48,32 @@ export function KdsPage({ realtimeVersion }: KdsPageProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-stone-900 text-amber-400">
-            <ChefHat className="h-5 w-5" />
-          </span>
-          <div>
-            <h1 className="text-2xl font-bold text-stone-900">Kitchen Display System (KDS)</h1>
-            <p className="text-sm text-stone-500">
-              {activeOrders.length} active ticket{activeOrders.length === 1 ? '' : 's'} in queue
-            </p>
-          </div>
+      <div className="flex items-center gap-3">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FCD02F] text-[#0B0D12]">
+          <ChefHat className="h-6 w-6" />
+        </span>
+        <div>
+          <h1 className="font-display text-3xl uppercase tracking-wide text-[#FCD02F]">
+            KITCHEN DISPLAY SYSTEM (KDS)
+          </h1>
+          <p className="font-mono-tech text-xs uppercase text-stone-400">
+            {activeOrders.length} active ticket{activeOrders.length === 1 ? '' : 's'} in queue
+          </p>
         </div>
       </div>
 
       {error && (
-        <div className="rounded-xl bg-red-50 p-4 text-sm font-medium text-red-700">{error}</div>
+        <div className="rounded-xl bg-red-500/20 p-4 text-sm font-medium text-red-300">{error}</div>
       )}
 
       {loading ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((n) => (
-            <div key={n} className="h-56 animate-pulse rounded-2xl bg-stone-200" />
+            <div key={n} className="h-56 animate-pulse rounded-2xl bg-[#131722]" />
           ))}
         </div>
       ) : activeOrders.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-stone-300 bg-white p-12 text-center text-stone-500">
+        <div className="rounded-3xl border border-dashed border-white/20 bg-[#131722] p-12 text-center font-mono-tech text-xs uppercase text-stone-400">
           Kitchen is all caught up! New incoming orders will appear automatically.
         </div>
       ) : (
@@ -83,18 +83,18 @@ export function KdsPage({ realtimeVersion }: KdsPageProps) {
             return (
               <div
                 key={order.id}
-                className="flex flex-col justify-between rounded-2xl border-2 border-stone-200 bg-white p-4 shadow-sm"
+                className="flex flex-col justify-between rounded-2xl border border-white/20 bg-[#131722] p-4 shadow-[4px_4px_0px_#FCD02F]"
               >
                 <div>
-                  <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
                     <div>
-                      <span className="text-lg font-extrabold text-stone-900">#{order.id}</span>
-                      <span className="ml-2 rounded-md bg-stone-100 px-2 py-0.5 text-xs font-semibold uppercase text-stone-700">
+                      <span className="font-display text-2xl text-[#FCD02F]">#{order.id}</span>
+                      <span className="font-mono-tech ml-2 rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-bold uppercase text-white">
                         {order.orderType.replace('_', '-')}
                         {order.tableNumber ? ` (${order.tableNumber})` : ''}
                       </span>
                     </div>
-                    <span className="flex items-center gap-1 text-xs font-medium text-stone-500">
+                    <span className="flex items-center gap-1 text-xs font-medium text-stone-400">
                       <Clock className="h-3.5 w-3.5" />
                       {formatTime(order.createdAt)}
                     </span>
@@ -102,30 +102,30 @@ export function KdsPage({ realtimeVersion }: KdsPageProps) {
 
                   <ul className="my-3 space-y-2">
                     {order.items.map((item) => (
-                      <li key={item.id} className="text-sm text-stone-800">
-                        <span className="font-bold text-amber-700">{item.quantity}×</span> {item.itemName}
+                      <li key={item.id} className="text-sm text-stone-200">
+                        <span className="font-bold text-[#FF6B35]">{item.quantity}×</span> {item.itemName}
                         {item.modifiers.length > 0 && (
-                          <p className="pl-5 text-xs text-stone-500">+ {item.modifiers.join(', ')}</p>
+                          <p className="pl-5 text-xs text-stone-400">+ {item.modifiers.join(', ')}</p>
                         )}
                       </li>
                     ))}
                   </ul>
 
                   {order.notes && (
-                    <div className="mb-3 rounded-lg bg-amber-50 p-2 text-xs font-medium text-amber-900">
+                    <div className="mb-3 rounded-lg bg-[#FCD02F]/15 p-2 text-xs font-medium text-[#FCD02F]">
                       Note: {order.notes}
                     </div>
                   )}
                 </div>
 
-                <div className="flex items-center justify-between gap-2 border-t border-stone-100 pt-3">
-                  <span className="rounded-full bg-sky-100 px-2.5 py-1 text-xs font-bold uppercase text-sky-800">
+                <div className="flex items-center justify-between gap-2 border-t border-white/10 pt-3">
+                  <span className="rounded-full bg-[#3B82F6]/25 px-2.5 py-1 text-xs font-bold uppercase text-sky-300">
                     {order.status}
                   </span>
                   {next && (
                     <button
                       onClick={() => void advanceOrder(order.id, next)}
-                      className="flex items-center gap-1 rounded-xl bg-stone-900 px-3.5 py-2 text-xs font-bold capitalize text-white hover:bg-amber-600"
+                      className="font-display flex items-center gap-1 rounded-full bg-[#FCD02F] px-4 py-1.5 text-sm uppercase tracking-wider text-[#0B0D12] hover:bg-[#FF6B35] hover:text-white"
                     >
                       Mark {next}
                       <ArrowRight className="h-3.5 w-3.5" />

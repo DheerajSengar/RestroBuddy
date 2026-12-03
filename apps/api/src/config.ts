@@ -5,7 +5,6 @@ export interface AppConfig {
   jwtSecret: string;
   dbPath: string;
   corsOrigin: string;
-  openAiApiKey: string;
 }
 
 /**
@@ -17,6 +16,5 @@ export function getConfig(): AppConfig {
     jwtSecret: process.env.JWT_SECRET ?? 'restrobuddy-dev-secret-change-in-production',
     dbPath: process.env.DB_PATH ?? path.resolve(process.cwd(), 'data', 'restrobuddy.db'),
     corsOrigin: process.env.CORS_ORIGIN ?? 'http://localhost:5173',
-    openAiApiKey: process.env.OPENAI_API_KEY ?? '',
   };
 }

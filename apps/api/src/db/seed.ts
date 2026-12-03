@@ -196,20 +196,131 @@ export function seedDatabase(db: DatabaseSync): void {
   if (orderCount.count === 0) {
     const insertOrder = db.prepare(`
       INSERT INTO orders
-        (user_id, customer_name, order_type, table_number, status, subtotal_cents, discount_cents, tax_cents, total_cents, estimated_minutes, notes)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        (user_id, customer_name, order_type, table_number, delivery_address, status, subtotal_cents, discount_cents, tax_cents, total_cents, promo_code, estimated_minutes, notes)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
     const insertOrderItem = db.prepare(`
       INSERT INTO order_items (order_id, menu_item_id, item_name, quantity, unit_price_cents, modifiers_json)
       VALUES (?, ?, ?, ?, ?, ?)
     `);
 
-    const o1 = insertOrder.run(1, 'Aarav Customer', 'dine_in', 'T3', 'preparing', 3240, 0, 292, 3532, 18, 'No cilantro please');
+    // Order 1: Active Dine-in (preparing, with promo & modifiers)
+    const o1 = insertOrder.run(
+      1,
+      'Aarav Mehta',
+      'dine_in',
+      'T3',
+      null,
+      'preparing',
+      3940,
+      591,
+      301,
+      3650,
+      'WELCOME15',
+      14,
+      'Extra crispy flatbread, serve drinks first',
+    );
     insertOrderItem.run(Number(o1.lastInsertRowid), 1, 'Truffle Burrata Flatbread', 1, 1450, '[]');
-    insertOrderItem.run(Number(o1.lastInsertRowid), 3, 'Smoked Paneer Tikka Bowl', 1, 1790, '[]');
+    insertOrderItem.run(
+      Number(o1.lastInsertRowid),
+      3,
+      'Smoked Paneer Tikka Bowl',
+      1,
+      2490,
+      JSON.stringify(['Extra Paneer', 'Garlic Naan Side']),
+    );
 
-    const o2 = insertOrder.run(1, 'Aarav Customer', 'delivery', null, 'delivered', 3100, 0, 279, 3379, 25, 'Leave at front desk');
-    insertOrderItem.run(Number(o2.lastInsertRowid), 5, 'Miso Glazed Wild Salmon', 1, 2450, '[]');
-    insertOrderItem.run(Number(o2.lastInsertRowid), 9, 'Blood Orange & Rosemary Fizz', 1, 650, '[]');
+    // Order 2: Ready for Pickup
+    const o2 = insertOrder.run(
+      null,
+      'Sophia Chen',
+      'pickup',
+      null,
+      null,
+      'ready',
+      2830,
+      0,
+      255,
+      3085,
+      null,
+      5,
+      'Extra napkins & hot sauce packet',
+    );
+    insertOrderItem.run(
+      Number(o2.lastInsertRowid),
+      4,
+      'Fiery Nashville Hot Chicken',
+      1,
+      2040,
+      JSON.stringify(['Extra Crispy Fries']),
+    );
+    insertOrderItem.run(
+      Number(o2.lastInsertRowid),
+      10,
+      'Cardamom Cold Brew Tonic',
+      1,
+      790,
+      JSON.stringify(['Oat Milk Splash']),
+    );
+
+    // Order 3: Confirmed Delivery
+    const o3 = insertOrder.run(
+      null,
+      "Liam O'Connor",
+      'delivery',
+      null,
+      '221B Baker Street, Apt 4B',
+      'confirmed',
+      5240,
+      1048,
+      377,
+      4569,
+      'FEAST20',
+      24,
+      'Ring doorbell twice; leave with concierge if unavailable',
+    );
+    insertOrderItem.run(Number(o3.lastInsertRowid), 5, 'Miso Glazed Wild Salmon', 1, 2450, '[]');
+    insertOrderItem.run(
+      Number(o3.lastInsertRowid),
+      6,
+      'Harvest Quinoa & Avocado Salad',
+      1,
+      1490,
+      '[]',
+    );
+    insertOrderItem.run(
+      Number(o3.lastInsertRowid),
+      8,
+      'Warm Molten Chocolate Cake',
+      1,
+      1300,
+      JSON.stringify(['Extra Vanilla Gelato']),
+    );
+
+    // Order 4: Delivered Dine-in History
+    const o4 = insertOrder.run(
+      1,
+      'Aarav Mehta',
+      'dine_in',
+      'T6',
+      null,
+      'delivered',
+      2100,
+      0,
+      189,
+      2289,
+      null,
+      15,
+      null,
+    );
+    insertOrderItem.run(Number(o4.lastInsertRowid), 1, 'Truffle Burrata Flatbread', 1, 1450, '[]');
+    insertOrderItem.run(
+      Number(o4.lastInsertRowid),
+      9,
+      'Blood Orange & Rosemary Fizz',
+      1,
+      650,
+      '[]',
+    );
   }
 }

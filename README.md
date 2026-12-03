@@ -9,7 +9,6 @@ A full-stack **Restaurant Management, Online Ordering, Kitchen Display System (K
 ### Customer Experience
 - **Interactive Menu:** Category tabs, instant search, dietary/allergen filters (`Vegan`, `Vegetarian`, `Gluten-Free`, `Pescatarian`, `High-Protein`), spice indicators, and dish modifier customization.
 - **QR Table Ordering & Persistent Cart:** Supports dine-in (`?table=T4`), pickup, and delivery modes, promo codes (`WELCOME15`, `FEAST20`), tax calculation, and dynamic prep-time estimation.
-- **AI Waiter & Pairing Assistant:** Natural-language dish recommendations and pairings (uses `OPENAI_API_KEY` when set, with a built-in local recommendation engine fallback).
 - **Live Order Tracker:** Real-time order progress (`placed → confirmed → preparing → ready → delivered`) synced via Server-Sent Events (SSE).
 - **Smart Table Reservations:** Interactive floor-plan table picker with real-time slot availability and double-booking prevention.
 

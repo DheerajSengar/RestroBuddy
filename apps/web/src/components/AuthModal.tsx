@@ -50,19 +50,19 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+      <div className="w-full max-w-md rounded-3xl border border-white/20 bg-[#131722] p-6 text-[#F5F2EB] shadow-[8px_8px_0px_#FCD02F]">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-xl font-bold text-stone-900">
-            {mode === 'login' ? 'Sign in to RestroBuddy' : 'Create Guest Account'}
+          <h2 className="font-display text-2xl uppercase tracking-wide text-[#FCD02F]">
+            {mode === 'login' ? 'SIGN IN TO RESTROBUDDY' : 'CREATE GUEST ACCOUNT'}
           </h2>
-          <button onClick={onClose} className="rounded-lg p-1 text-stone-400 hover:bg-stone-100 hover:text-stone-700">
+          <button onClick={onClose} className="rounded-lg p-1 text-stone-400 hover:bg-white/10 hover:text-white">
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="mb-4 rounded-xl bg-amber-50 p-3">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-amber-900">
+        <div className="mb-4 rounded-2xl border border-white/15 bg-[#0B0D12] p-3">
+          <p className="font-mono-tech mb-2 text-[11px] font-bold uppercase tracking-wider text-[#FCD02F]">
             1-Click Demo Accounts
           </p>
           <div className="grid grid-cols-3 gap-2">
@@ -70,7 +70,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
               type="button"
               disabled={busy}
               onClick={() => quickLogin('customer@restrobuddy.dev')}
-              className="rounded-lg bg-white px-2 py-1.5 text-xs font-medium text-stone-800 shadow-sm ring-1 ring-amber-200 hover:bg-amber-100"
+              className="rounded-lg border border-white/15 bg-[#131722] px-2 py-1.5 text-xs font-medium text-stone-200 hover:border-[#FCD02F] hover:text-[#FCD02F]"
             >
               Customer
             </button>
@@ -78,7 +78,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
               type="button"
               disabled={busy}
               onClick={() => quickLogin('chef@restrobuddy.dev')}
-              className="rounded-lg bg-white px-2 py-1.5 text-xs font-medium text-stone-800 shadow-sm ring-1 ring-amber-200 hover:bg-amber-100"
+              className="rounded-lg border border-white/15 bg-[#131722] px-2 py-1.5 text-xs font-medium text-stone-200 hover:border-[#FCD02F] hover:text-[#FCD02F]"
             >
               Chef (KDS)
             </button>
@@ -86,7 +86,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
               type="button"
               disabled={busy}
               onClick={() => quickLogin('admin@restrobuddy.dev')}
-              className="rounded-lg bg-white px-2 py-1.5 text-xs font-medium text-stone-800 shadow-sm ring-1 ring-amber-200 hover:bg-amber-100"
+              className="rounded-lg border border-white/15 bg-[#131722] px-2 py-1.5 text-xs font-medium text-stone-200 hover:border-[#FCD02F] hover:text-[#FCD02F]"
             >
               Admin
             </button>
@@ -96,58 +96,58 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
         <form onSubmit={handleSubmit} className="space-y-3">
           {mode === 'register' && (
             <div>
-              <label className="mb-1 block text-xs font-medium text-stone-700">Full Name</label>
+              <label className="mb-1 block text-xs font-medium text-stone-300">Full Name</label>
               <input
                 type="text"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-amber-500 focus:outline-none"
+                className="w-full rounded-lg border border-white/20 bg-[#0B0D12] px-3 py-2 text-sm text-white focus:border-[#FCD02F] focus:outline-none"
                 placeholder="Priya Sharma"
               />
             </div>
           )}
           <div>
-            <label className="mb-1 block text-xs font-medium text-stone-700">Email</label>
+            <label className="mb-1 block text-xs font-medium text-stone-300">Email</label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-amber-500 focus:outline-none"
+              className="w-full rounded-lg border border-white/20 bg-[#0B0D12] px-3 py-2 text-sm text-white focus:border-[#FCD02F] focus:outline-none"
               placeholder="you@example.com"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-stone-700">Password</label>
+            <label className="mb-1 block text-xs font-medium text-stone-300">Password</label>
             <input
               type="password"
               required
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-amber-500 focus:outline-none"
+              className="w-full rounded-lg border border-white/20 bg-[#0B0D12] px-3 py-2 text-sm text-white focus:border-[#FCD02F] focus:outline-none"
               placeholder="••••••"
             />
           </div>
 
-          {error && <p className="text-xs font-medium text-red-600">{error}</p>}
+          {error && <p className="text-xs font-medium text-red-400">{error}</p>}
 
           <button
             type="submit"
             disabled={busy}
-            className="w-full rounded-lg bg-stone-900 py-2.5 text-sm font-semibold text-white hover:bg-stone-800 disabled:opacity-50"
+            className="font-display w-full rounded-full bg-[#FCD02F] py-2.5 text-base uppercase tracking-wider text-[#0B0D12] hover:bg-[#FF6B35] hover:text-white disabled:opacity-50"
           >
-            {busy ? 'Please wait...' : mode === 'login' ? 'Sign In' : 'Create Account'}
+            {busy ? 'PLEASE WAIT...' : mode === 'login' ? 'SIGN IN' : 'CREATE ACCOUNT'}
           </button>
         </form>
 
-        <p className="mt-4 text-center text-xs text-stone-500">
+        <p className="mt-4 text-center text-xs text-stone-400">
           {mode === 'login' ? "Don't have an account? " : 'Already have an account? '}
           <button
             type="button"
             onClick={() => setMode(mode === 'login' ? 'register' : 'login')}
-            className="font-semibold text-amber-700 hover:underline"
+            className="font-semibold text-[#FCD02F] hover:underline"
           >
             {mode === 'login' ? 'Register' : 'Sign In'}
           </button>

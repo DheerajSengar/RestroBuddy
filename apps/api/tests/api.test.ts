@@ -105,15 +105,4 @@ describe('RestroBuddy API', () => {
     });
     assert.equal(second.status, 409);
   });
-
-  it('returns AI waiter recommendations', async () => {
-    const res = await fetch(`${baseUrl}/api/ai/recommend`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query: 'vegan gluten-free' }),
-    });
-    assert.equal(res.status, 200);
-    const data = (await res.json()) as { recommendedItems: unknown[] };
-    assert.ok(data.recommendedItems.length > 0);
-  });
 });

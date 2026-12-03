@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { AiWaiterModal } from './components/AiWaiterModal';
 import { AuthModal } from './components/AuthModal';
 import { CartDrawer } from './components/CartDrawer';
 import { Navbar, type PageTab } from './components/Navbar';
@@ -17,7 +16,6 @@ function RestroBuddyShell() {
   const { user } = useAuth();
   const [activeTab, setActiveTab] = useState<PageTab>('menu');
   const [cartOpen, setCartOpen] = useState(false);
-  const [aiOpen, setAiOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
 
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
@@ -66,21 +64,29 @@ function RestroBuddyShell() {
   }
 
   return (
-    <div className="min-h-screen bg-stone-50">
+    <div className="min-h-screen bg-[#0B0D12] text-[#F5F2EB]">
       <Navbar
         activeTab={activeTab}
         onSelectTab={setActiveTab}
         onOpenCart={() => setCartOpen(true)}
-        onOpenAi={() => setAiOpen(true)}
         onOpenAuth={() => setAuthOpen(true)}
       />
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <main className={activeTab === 'menu' ? '' : 'mx-auto max-w-7xl px-4 py-8 sm:px-6'}>
         {activeTab === 'menu' && (
-          <MenuPage items={menuItems} loading={menuLoading} onOpenAi={() => setAiOpen(true)} />
+          <MenuPage
+            items={menuItems}
+            loading={menuLoading}
+            onBookTable={() => setActiveTab('reservations')}
+          />
         )}
         {activeTab === 'orders' && (
-          <OrdersPage orders={orders} onRefresh={() => void fetchOrders()} />
+          <OrdersPage
+            orders={orders}
+            menuItems={menuItems}
+            onRefresh={() => void fetchOrders()}
+            onOpenCart={() => setCartOpen(true)}
+          />
         )}
         {activeTab === 'reservations' && <ReservationsPage />}
         {activeTab === 'kds' && <KdsPage realtimeVersion={realtimeVersion} />}
@@ -94,7 +100,6 @@ function RestroBuddyShell() {
         onClose={() => setCartOpen(false)}
         onOrderPlaced={handleOrderPlaced}
       />
-      <AiWaiterModal open={aiOpen} onClose={() => setAiOpen(false)} menuItems={menuItems} />
       <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
     </div>
   );

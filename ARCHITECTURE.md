@@ -26,15 +26,13 @@ RestroBuddy/
 │   │   │   ├── middleware/
 │   │   │   │   └── auth.ts         # JWT verification & RBAC guard (customer, staff, admin)
 │   │   │   ├── services/
-│   │   │   │   ├── realtime.ts     # Server-Sent Events (SSE) broadcaster for live orders & KDS
-│   │   │   │   └── aiWaiter.ts     # Natural-language menu recommendation & pairing engine
+│   │   │   │   └── realtime.ts     # Server-Sent Events (SSE) broadcaster for live orders & KDS
 │   │   │   └── routes/
 │   │   │       ├── auth.ts         # Register, login, profile
 │   │   │       ├── menu.ts         # Menu CRUD, dietary filters, stock/86 toggle
 │   │   │       ├── orders.ts       # Order placement, promo calculation, live status transitions, SSE stream
 │   │   │       ├── reservations.ts # Smart time-slot availability, table booking, status updates
-│   │   │       ├── analytics.ts    # Revenue, AOV, peak hours, top dishes, prep-time load
-│   │   │       └── ai.ts           # POST /api/ai/recommend conversational waiter endpoint
+│   │   │       └── analytics.ts    # Revenue, AOV, peak hours, top dishes, prep-time load
 │   │   └── tests/
 │   │       └── api.test.ts         # Node test runner integration tests for API & business logic
 │   └── web/                        # Frontend SPA (Vite + React 19 + TypeScript + Tailwind CSS)
@@ -58,7 +56,6 @@ RestroBuddy/
 │           ├── components/
 │           │   ├── Navbar.tsx      # Navigation bar with role-aware links & cart badge
 │           │   ├── CartDrawer.tsx  # Slide-over cart, dine-in/delivery toggle, promo & checkout
-│           │   ├── AiWaiterModal.tsx # Conversational AI waiter & pairing assistant
 │           │   └── AuthModal.tsx   # Sign-in / Register modal with 1-click demo accounts
 │           └── pages/
 │               ├── MenuPage.tsx         # Interactive menu, search, dietary filters, modifier modal
@@ -78,7 +75,7 @@ RestroBuddy/
 | **Client State** | Auth session (`localStorage` JWT), Cart & QR table context | React Context + `useReducer`/`useState` |
 | **API Client** | Typed HTTP requests & SSE event subscription | `fetch` + `EventSource` (`apps/web/src/lib/api.ts`) |
 | **API & Middleware** | Input validation, JWT auth, RBAC (`customer`, `staff`, `admin`) | Express 5, Zod, `jsonwebtoken`, `bcryptjs` |
-| **Domain Services** | Live order broadcasting, AI menu/pairing recommendations, prep-time estimation | SSE (`realtime.ts`), `aiWaiter.ts` |
+| **Domain Services** | Live order broadcasting & prep-time estimation | SSE (`realtime.ts`) |
 | **Persistence** | Relational storage with foreign keys & transactions | `node:sqlite` (`DatabaseSync`) |
 
 ---
@@ -91,8 +88,6 @@ flowchart LR
     API -->|SQL Queries & Tx| DB[("SQLite DB (node:sqlite)")]
     API -->|Broadcast Event| SSE["SSE Stream (/api/orders/stream)"]
     SSE -->|Live Order Updates| UI
-    UI -->|Query + Preferences| AI["AI Waiter Service"]
-    AI -->|Read Active Menu| DB
 ```
 
 ---
@@ -107,5 +102,4 @@ flowchart LR
 | **Live Order Tracking (SSE)** | `apps/web/src/pages/OrdersPage.tsx` | `apps/api/src/services/realtime.ts`, `apps/api/src/routes/orders.ts` |
 | **Kitchen Display System (KDS)** | `apps/web/src/pages/KdsPage.tsx` | `apps/api/src/routes/orders.ts`, `apps/api/src/services/realtime.ts` |
 | **Smart Table Reservations** | `apps/web/src/pages/ReservationsPage.tsx` | `apps/api/src/routes/reservations.ts` |
-| **AI Waiter & Pairings** | `apps/web/src/components/AiWaiterModal.tsx` | `apps/api/src/services/aiWaiter.ts`, `apps/api/src/routes/ai.ts` |
 | **Admin Analytics & Menu CRUD** | `apps/web/src/pages/AdminPage.tsx` | `apps/api/src/routes/analytics.ts`, `apps/api/src/routes/menu.ts` |

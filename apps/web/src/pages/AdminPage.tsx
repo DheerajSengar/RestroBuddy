@@ -72,56 +72,69 @@ export function AdminPage({ menuItems, onMenuChanged }: AdminPageProps) {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-600 text-white">
-          <BarChart3 className="h-5 w-5" />
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FCD02F] text-[#0B0D12]">
+          <BarChart3 className="h-6 w-6" />
         </span>
         <div>
-          <h1 className="text-2xl font-bold text-stone-900">Admin Dashboard & Menu Control</h1>
-          <p className="text-sm text-stone-500">Live revenue metrics, top dishes, and instant 86/stock toggles.</p>
+          <h1 className="font-display text-3xl uppercase tracking-wide text-[#FCD02F]">
+            ADMIN DASHBOARD &amp; MENU CONTROL
+          </h1>
+          <p className="font-mono-tech text-xs uppercase text-stone-400">
+            Live revenue metrics, top dishes, and instant 86/stock toggles.
+          </p>
         </div>
       </div>
 
-      {error && <div className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</div>}
+      {error && <div className="rounded-xl bg-red-500/20 p-3 text-sm text-red-300">{error}</div>}
 
       {/* KPI Cards */}
       {analytics && (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-wider text-stone-400">Total Revenue</p>
-            <p className="mt-1 text-2xl font-extrabold text-stone-900">
+          <div className="rounded-2xl border border-white/15 bg-[#131722] p-4 shadow-[4px_4px_0px_#FCD02F]">
+            <p className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-stone-400">
+              Total Revenue
+            </p>
+            <p className="font-display mt-1 text-3xl text-[#FCD02F]">
               {formatPrice(analytics.summary.totalRevenueCents)}
             </p>
           </div>
-          <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-wider text-stone-400">Total Orders</p>
-            <p className="mt-1 text-2xl font-extrabold text-stone-900">{analytics.summary.totalOrders}</p>
+          <div className="rounded-2xl border border-white/15 bg-[#131722] p-4 shadow-[4px_4px_0px_#FCD02F]">
+            <p className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-stone-400">
+              Total Orders
+            </p>
+            <p className="font-display mt-1 text-3xl text-white">{analytics.summary.totalOrders}</p>
           </div>
-          <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-wider text-stone-400">Avg Order Value</p>
-            <p className="mt-1 text-2xl font-extrabold text-stone-900">
+          <div className="rounded-2xl border border-white/15 bg-[#131722] p-4 shadow-[4px_4px_0px_#FCD02F]">
+            <p className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-stone-400">
+              Avg Order Value
+            </p>
+            <p className="font-display mt-1 text-3xl text-white">
               {formatPrice(analytics.summary.averageOrderValueCents)}
             </p>
           </div>
-          <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-wider text-stone-400">Est. Kitchen Wait</p>
-            <p className="mt-1 text-2xl font-extrabold text-amber-600">
-              {analytics.summary.estimatedWaitMinutes} mins
+          <div className="rounded-2xl border border-white/15 bg-[#131722] p-4 shadow-[4px_4px_0px_#FF6B35]">
+            <p className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-stone-400">
+              Est. Kitchen Wait
+            </p>
+            <p className="font-display mt-1 text-3xl text-[#FF6B35]">
+              {analytics.summary.estimatedWaitMinutes} MINS
             </p>
           </div>
         </div>
       )}
 
       <div className="grid gap-6 lg:grid-cols-3">
-        {/* Top Dishes & Add Form */}
         <div className="space-y-6">
           {analytics && (
-            <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-              <h2 className="mb-3 text-base font-bold text-stone-900">Top Selling Dishes</h2>
+            <div className="rounded-2xl border border-white/15 bg-[#131722] p-5">
+              <h2 className="font-display mb-3 text-xl uppercase text-[#FCD02F]">
+                TOP SELLING DISHES
+              </h2>
               <div className="space-y-2.5">
                 {analytics.topDishes.map((dish) => (
                   <div key={dish.name} className="flex items-center justify-between text-sm">
-                    <span className="font-medium text-stone-800">{dish.name}</span>
-                    <span className="text-xs font-semibold text-amber-700">
+                    <span className="font-medium text-stone-200">{dish.name}</span>
+                    <span className="text-xs font-semibold text-[#FF6B35]">
                       {dish.totalSold} sold ({formatPrice(dish.revenueCents)})
                     </span>
                   </div>
@@ -130,15 +143,15 @@ export function AdminPage({ menuItems, onMenuChanged }: AdminPageProps) {
             </div>
           )}
 
-          <form onSubmit={handleCreate} className="space-y-3 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-            <h2 className="text-base font-bold text-stone-900">Add New Menu Item</h2>
+          <form onSubmit={handleCreate} className="space-y-3 rounded-2xl border border-white/15 bg-[#131722] p-5">
+            <h2 className="font-display text-xl uppercase text-[#FCD02F]">ADD NEW MENU ITEM</h2>
             <input
               type="text"
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Dish name"
-              className="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-white/20 bg-[#0B0D12] px-3 py-2 text-sm text-white"
             />
             <textarea
               required
@@ -146,13 +159,13 @@ export function AdminPage({ menuItems, onMenuChanged }: AdminPageProps) {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Short description..."
-              className="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-white/20 bg-[#0B0D12] px-3 py-2 text-sm text-white"
             />
             <div className="grid grid-cols-2 gap-2">
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="rounded-xl border border-stone-300 px-3 py-2 text-sm"
+                className="rounded-xl border border-white/20 bg-[#0B0D12] px-3 py-2 text-sm text-white"
               >
                 {['Starters', 'Mains', 'Salads', 'Desserts', 'Drinks'].map((c) => (
                   <option key={c} value={c}>
@@ -167,7 +180,7 @@ export function AdminPage({ menuItems, onMenuChanged }: AdminPageProps) {
                 required
                 value={priceDollars}
                 onChange={(e) => setPriceDollars(e.target.value)}
-                className="rounded-xl border border-stone-300 px-3 py-2 text-sm"
+                className="rounded-xl border border-white/20 bg-[#0B0D12] px-3 py-2 text-sm text-white"
               />
             </div>
             <input
@@ -175,11 +188,11 @@ export function AdminPage({ menuItems, onMenuChanged }: AdminPageProps) {
               value={dietary}
               onChange={(e) => setDietary(e.target.value)}
               placeholder="Dietary tag (e.g. Vegan)"
-              className="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-white/20 bg-[#0B0D12] px-3 py-2 text-sm text-white"
             />
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-stone-900 py-2.5 text-sm font-bold text-white hover:bg-amber-600"
+              className="font-display flex w-full items-center justify-center gap-1.5 rounded-full bg-[#FCD02F] py-2.5 text-sm uppercase tracking-wider text-[#0B0D12] hover:bg-[#FF6B35] hover:text-white"
             >
               <Plus className="h-4 w-4" />
               Add Dish
@@ -188,14 +201,16 @@ export function AdminPage({ menuItems, onMenuChanged }: AdminPageProps) {
         </div>
 
         {/* Inventory & Menu Table */}
-        <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm lg:col-span-2">
-          <h2 className="mb-4 text-base font-bold text-stone-900">Menu & Stock Control</h2>
-          <div className="divide-y divide-stone-100">
+        <div className="rounded-2xl border border-white/15 bg-[#131722] p-5 lg:col-span-2">
+          <h2 className="font-display mb-4 text-xl uppercase text-[#FCD02F]">
+            MENU &amp; STOCK CONTROL
+          </h2>
+          <div className="divide-y divide-white/10">
             {menuItems.map((item) => (
               <div key={item.id} className="flex items-center justify-between gap-3 py-3">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-stone-900">{item.name}</p>
-                  <p className="text-xs text-stone-500">
+                  <p className="truncate text-sm font-semibold text-white">{item.name}</p>
+                  <p className="text-xs text-stone-400">
                     {item.category} • {formatPrice(item.priceCents)}
                   </p>
                 </div>
@@ -204,8 +219,8 @@ export function AdminPage({ menuItems, onMenuChanged }: AdminPageProps) {
                     onClick={() => void toggleStock(item)}
                     className={`flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold ${
                       item.inStock
-                        ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
-                        : 'bg-red-100 text-red-700 hover:bg-red-200'
+                        ? 'bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30'
+                        : 'bg-red-500/20 text-red-300 hover:bg-red-500/30'
                     }`}
                   >
                     <Power className="h-3.5 w-3.5" />
@@ -214,7 +229,7 @@ export function AdminPage({ menuItems, onMenuChanged }: AdminPageProps) {
                   <button
                     onClick={() => void deleteItem(item.id)}
                     title="Delete item"
-                    className="rounded-lg p-1.5 text-stone-400 hover:bg-red-50 hover:text-red-600"
+                    className="rounded-lg p-1.5 text-stone-400 hover:bg-red-500/20 hover:text-red-300"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>

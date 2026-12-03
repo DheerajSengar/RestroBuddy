@@ -4,7 +4,6 @@ import { getConfig } from './config.js';
 import { getDb } from './db/client.js';
 import { initializeSchema } from './db/schema.js';
 import { seedDatabase } from './db/seed.js';
-import aiRoutes from './routes/ai.js';
 import analyticsRoutes from './routes/analytics.js';
 import authRoutes from './routes/auth.js';
 import menuRoutes from './routes/menu.js';
@@ -24,6 +23,13 @@ export function createApp(dbPath?: string) {
   app.use(cors({ origin: config.corsOrigin, credentials: true }));
   app.use(express.json());
 
+  app.get('/', (_req, res) => {
+    res.json({
+      service: 'restrobuddy-api',
+      message: 'RestroBuddy API is running. Open the Vite Web UI (e.g. http://localhost:5173 or http://localhost:5174) or check /api/health.',
+    });
+  });
+
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok', service: 'restrobuddy-api', timestamp: new Date().toISOString() });
   });
@@ -33,7 +39,6 @@ export function createApp(dbPath?: string) {
   app.use('/api/orders', orderRoutes);
   app.use('/api/reservations', reservationRoutes);
   app.use('/api/analytics', analyticsRoutes);
-  app.use('/api/ai', aiRoutes);
 
   return app;
 }

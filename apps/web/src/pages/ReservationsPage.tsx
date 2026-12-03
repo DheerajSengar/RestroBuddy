@@ -80,32 +80,34 @@ export function ReservationsPage() {
   return (
     <div className="grid gap-6 lg:grid-cols-3">
       <div className="space-y-5 lg:col-span-2">
-        <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-          <h1 className="text-xl font-bold text-stone-900">Interactive Floor Plan & Reservations</h1>
-          <p className="mt-1 text-sm text-stone-500">
-            Pick your date, time slot, and party size to see real-time table availability.
+        <div className="rounded-3xl border border-white/15 bg-[#131722] p-6 shadow-[6px_6px_0px_rgba(252,208,47,0.2)]">
+          <h1 className="font-display text-3xl uppercase tracking-wide text-[#FCD02F]">
+            INTERACTIVE FLOOR PLAN &amp; RESERVATIONS
+          </h1>
+          <p className="font-mono-tech mt-1 text-xs uppercase text-stone-400">
+            PICK YOUR DATE, TIME SLOT, AND PARTY SIZE TO SEE LIVE TABLE AVAILABILITY.
           </p>
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
             <div>
-              <label className="mb-1 flex items-center gap-1 text-xs font-semibold text-stone-700">
-                <Calendar className="h-3.5 w-3.5 text-amber-600" /> Date
+              <label className="mb-1 flex items-center gap-1 text-xs font-semibold text-stone-300">
+                <Calendar className="h-3.5 w-3.5 text-[#FCD02F]" /> Date
               </label>
               <input
                 type="date"
                 min={today}
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-amber-500 focus:outline-none"
+                className="w-full rounded-xl border border-white/20 bg-[#0B0D12] px-3 py-2 text-sm text-white focus:border-[#FCD02F] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-stone-700">Time Slot</label>
+              <label className="mb-1 block text-xs font-semibold text-stone-300">Time Slot</label>
               <select
                 value={timeSlot}
                 onChange={(e) => setTimeSlot(e.target.value)}
-                className="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-amber-500 focus:outline-none"
+                className="w-full rounded-xl border border-white/20 bg-[#0B0D12] px-3 py-2 text-sm text-white focus:border-[#FCD02F] focus:outline-none"
               >
                 {timeSlots.map((slot) => (
                   <option key={slot} value={slot}>
@@ -116,13 +118,13 @@ export function ReservationsPage() {
             </div>
 
             <div>
-              <label className="mb-1 flex items-center gap-1 text-xs font-semibold text-stone-700">
-                <Users className="h-3.5 w-3.5 text-amber-600" /> Party Size
+              <label className="mb-1 flex items-center gap-1 text-xs font-semibold text-stone-300">
+                <Users className="h-3.5 w-3.5 text-[#FCD02F]" /> Party Size
               </label>
               <select
                 value={partySize}
                 onChange={(e) => setPartySize(Number(e.target.value))}
-                className="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-amber-500 focus:outline-none"
+                className="w-full rounded-xl border border-white/20 bg-[#0B0D12] px-3 py-2 text-sm text-white focus:border-[#FCD02F] focus:outline-none"
               >
                 {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
                   <option key={n} value={n}>
@@ -144,28 +146,28 @@ export function ReservationsPage() {
                   onClick={() => setSelectedTableId(t.id)}
                   className={`flex flex-col items-start rounded-2xl border p-3.5 text-left transition ${
                     isSelected
-                      ? 'border-amber-600 bg-amber-50 ring-2 ring-amber-500/30'
+                      ? 'border-[#FCD02F] bg-[#FCD02F]/15 ring-2 ring-[#FCD02F]/40'
                       : t.available
-                        ? 'border-stone-200 bg-white hover:border-amber-400'
-                        : 'cursor-not-allowed border-stone-200 bg-stone-100 opacity-50'
+                        ? 'border-white/20 bg-[#0B0D12] hover:border-[#FCD02F]'
+                        : 'cursor-not-allowed border-white/10 bg-[#0B0D12]/50 opacity-45'
                   }`}
                 >
                   <div className="flex w-full items-center justify-between">
-                    <span className="text-base font-bold text-stone-900">{t.tableNumber}</span>
+                    <span className="font-display text-xl text-white">{t.tableNumber}</span>
                     <span
                       className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
                         t.isBooked
-                          ? 'bg-red-100 text-red-700'
+                          ? 'bg-red-500/20 text-red-300'
                           : t.available
-                            ? 'bg-emerald-100 text-emerald-700'
-                            : 'bg-stone-200 text-stone-600'
+                            ? 'bg-emerald-500/20 text-emerald-300'
+                            : 'bg-stone-700 text-stone-300'
                       }`}
                     >
                       {t.isBooked ? 'Booked' : t.available ? 'Open' : 'Small'}
                     </span>
                   </div>
-                  <span className="mt-1 text-xs text-stone-600">{t.zone}</span>
-                  <span className="mt-0.5 text-[11px] text-stone-400">Seats up to {t.capacity}</span>
+                  <span className="mt-1 text-xs text-stone-300">{t.zone}</span>
+                  <span className="mt-0.5 text-[11px] text-stone-500">Seats up to {t.capacity}</span>
                 </button>
               );
             })}
@@ -173,23 +175,23 @@ export function ReservationsPage() {
         </div>
 
         {myReservations.length > 0 && (
-          <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-            <h2 className="mb-3 text-base font-bold text-stone-900">Your Reservations</h2>
+          <div className="rounded-3xl border border-white/15 bg-[#131722] p-5">
+            <h2 className="font-display mb-3 text-xl uppercase text-[#FCD02F]">YOUR RESERVATIONS</h2>
             <div className="space-y-2">
               {myReservations.map((r) => (
                 <div
                   key={r.id}
-                  className="flex items-center justify-between rounded-xl border border-stone-100 bg-stone-50 p-3 text-sm"
+                  className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0B0D12] p-3 text-sm"
                 >
                   <div>
-                    <p className="font-semibold text-stone-900">
+                    <p className="font-semibold text-white">
                       Table {r.table_number} ({r.zone}) • {r.party_size} guests
                     </p>
-                    <p className="text-xs text-stone-500">
+                    <p className="text-xs text-stone-400">
                       {r.reservation_date} at {r.time_slot}
                     </p>
                   </div>
-                  <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold capitalize text-emerald-800">
+                  <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-xs font-semibold capitalize text-emerald-300">
                     {r.status}
                   </span>
                 </div>
@@ -202,45 +204,45 @@ export function ReservationsPage() {
       {/* Booking Form */}
       <form
         onSubmit={handleBook}
-        className="h-fit space-y-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm"
+        className="h-fit space-y-4 rounded-3xl border border-white/15 bg-[#131722] p-6 shadow-[6px_6px_0px_#FCD02F]"
       >
-        <h2 className="text-lg font-bold text-stone-900">Complete Booking</h2>
+        <h2 className="font-display text-2xl uppercase text-[#FCD02F]">COMPLETE BOOKING</h2>
         <div>
-          <label className="mb-1 block text-xs font-medium text-stone-700">Guest Name</label>
+          <label className="mb-1 block text-xs font-medium text-stone-300">Guest Name</label>
           <input
             type="text"
             required
             value={customerName}
             onChange={(e) => setCustomerName(e.target.value)}
             placeholder="Your full name"
-            className="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-amber-500 focus:outline-none"
+            className="w-full rounded-xl border border-white/20 bg-[#0B0D12] px-3 py-2 text-sm text-white focus:border-[#FCD02F] focus:outline-none"
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-stone-700">Email</label>
+          <label className="mb-1 block text-xs font-medium text-stone-300">Email</label>
           <input
             type="email"
             required
             value={customerEmail}
             onChange={(e) => setCustomerEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-amber-500 focus:outline-none"
+            className="w-full rounded-xl border border-white/20 bg-[#0B0D12] px-3 py-2 text-sm text-white focus:border-[#FCD02F] focus:outline-none"
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-stone-700">Special Requests</label>
+          <label className="mb-1 block text-xs font-medium text-stone-300">Special Requests</label>
           <textarea
             rows={3}
             value={specialRequests}
             onChange={(e) => setSpecialRequests(e.target.value)}
             placeholder="Anniversary, high chair, quiet corner..."
-            className="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-amber-500 focus:outline-none"
+            className="w-full rounded-xl border border-white/20 bg-[#0B0D12] px-3 py-2 text-sm text-white focus:border-[#FCD02F] focus:outline-none"
           />
         </div>
 
-        {error && <p className="text-xs font-medium text-red-600">{error}</p>}
+        {error && <p className="text-xs font-medium text-red-400">{error}</p>}
         {message && (
-          <div className="flex items-start gap-2 rounded-xl bg-emerald-50 p-3 text-xs font-medium text-emerald-800">
+          <div className="flex items-start gap-2 rounded-xl bg-emerald-500/20 p-3 text-xs font-medium text-emerald-300">
             <CheckCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{message}</span>
           </div>
@@ -248,9 +250,9 @@ export function ReservationsPage() {
 
         <button
           type="submit"
-          className="w-full rounded-xl bg-amber-600 py-2.5 text-sm font-bold text-white hover:bg-amber-700"
+          className="font-display w-full rounded-full bg-[#FCD02F] py-2.5 text-base uppercase tracking-wider text-[#0B0D12] hover:bg-[#FF6B35] hover:text-white"
         >
-          Confirm Reservation
+          CONFIRM RESERVATION
         </button>
       </form>
     </div>
