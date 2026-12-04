@@ -1,5 +1,5 @@
 import { Minus, Plus, Tag, Trash2, X } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { apiRequest } from '../lib/api';
@@ -24,6 +24,19 @@ export function CartDrawer({ open, onClose, onOrderPlaced }: CartDrawerProps) {
   const [notes, setNotes] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (tableFromQr) {
+      setTableNumber(tableFromQr);
+      setOrderType('dine_in');
+    }
+  }, [tableFromQr]);
+
+  useEffect(() => {
+    if (user?.name && !customerName) {
+      setCustomerName(user.name);
+    }
+  }, [user, customerName]);
 
   if (!open) return null;
 

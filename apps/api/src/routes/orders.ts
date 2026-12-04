@@ -97,10 +97,9 @@ router.get('/stream', (_req, res) => {
 
 router.get('/', optionalAuth, (req: AuthenticatedRequest, res) => {
   const db = getDb();
-  const scope = req.query.scope;
 
   let rows: OrderRow[];
-  if (scope === 'all' && req.user && (req.user.role === 'admin' || req.user.role === 'staff')) {
+  if (req.user && (req.user.role === 'admin' || req.user.role === 'staff')) {
     rows = db.prepare('SELECT * FROM orders ORDER BY id DESC LIMIT 100').all() as unknown as OrderRow[];
   } else if (req.user) {
     rows = db

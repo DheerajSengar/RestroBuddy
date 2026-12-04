@@ -42,6 +42,10 @@ export function ReservationsPage() {
   }, [date, timeSlot, partySize]);
 
   useEffect(() => {
+    if (user) {
+      setCustomerName((prev) => prev || user.name);
+      setCustomerEmail((prev) => prev || user.email);
+    }
     void loadMyReservations();
   }, [user]);
 
