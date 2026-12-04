@@ -2,6 +2,9 @@
   "name": "restrobuddy",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "description": "RestroBuddy — Full-stack Restaurant Management, Online Ordering, KDS & Smart Reservations",
   "workspaces": [
     "apps/api",

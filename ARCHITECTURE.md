@@ -7,6 +7,9 @@
 ```text
 RestroBuddy/
 ├── ARCHITECTURE.md                 # Architectural blueprint & lookup matrix
+├── vercel.json                     # Vercel build, output & /api rewrite config
+├── api/
+│   └── index.mjs                   # Vercel Serverless Function entrypoint for Express API
 ├── docker-compose.yml              # Multi-container local/prod orchestration
 ├── .env.example                    # Environment variable template
 ├── package.json                    # npm workspaces root scripts (dev, build, test, typecheck)
